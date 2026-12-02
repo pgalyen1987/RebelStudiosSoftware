@@ -36,35 +36,56 @@
     <meta name="theme-color" content="#07090f">
     <link rel="stylesheet" href="styles.css">
     <style>
-    /* Eventbrite fees calculator (page-scoped). Inputs and results sit on a phi split, 1 : 1.618. */
-    .ebc-hero{padding:var(--space-lg) 0 var(--space-sm)}
-    .ebc-kicker{display:inline-block;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--ink-3);letter-spacing:.02em;margin-bottom:var(--space-xs)}
-    .ebc-hero h1{font-family:var(--font-display);font-size:clamp(2.058rem,1.4rem + 2.8vw,3.33rem);line-height:var(--leading-display);color:var(--ink-1);margin:0 0 var(--space-xs)}
-    .ebc-lede{max-width:var(--measure-prose);font-size:var(--text-deck);line-height:var(--leading-deck);color:var(--ink-2);margin:0}
-    .ebc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--space-md);align-items:start;margin-top:var(--space-md)}
-    .ebc-in,.ebc-out{background:var(--surface-strong);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-md)}
-    .ebc-in label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--ink-2);margin-bottom:var(--space-sm)}
-    .ebc-in input{display:block;width:100%;margin-top:.4rem;font:600 var(--text-md)/1.2 var(--font-display);font-variant-numeric:tabular-nums;padding:.55rem .75rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink-1)}
-    .ebc-in input:focus{outline:2px solid var(--green);outline-offset:1px}
-    .ebc-in details{margin-top:var(--space-xs);border-top:1px solid var(--line);padding-top:var(--space-sm)}
-    .ebc-in summary{cursor:pointer;font-size:var(--text-sm);color:var(--ink-2)}
-    .ebc-in details[open] summary{margin-bottom:var(--space-sm)}
-    .ebc-in details input{font-size:var(--text-base)}
-    .ebc-in .ebc-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs)}
-    .ebc-in .ebc-pair label{margin-bottom:var(--space-xs)}
-    .ebc-small{font-size:var(--text-xs);line-height:1.5;color:var(--ink-3);margin:0}
-    .ebc-row{padding:var(--space-sm) 0;border-bottom:1px solid var(--line)}
-    .ebc-row:first-child{padding-top:0}
-    .ebc-row:last-of-type{border-bottom:0}
-    .ebc-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);flex-wrap:wrap}
-    .ebc-label{font-size:var(--text-sm);font-weight:600;color:var(--ink-2)}
-    .ebc-num{font:700 var(--text-xl)/1.1 var(--font-display);font-variant-numeric:tabular-nums;color:var(--ink-1)}
-    .ebc-num small{font-size:var(--text-base);font-weight:600;color:var(--ink-2)}
-    .ebc-row p{margin:.35rem 0 0;font-size:var(--text-sm);line-height:1.55;color:var(--ink-2)}
-    .ebc-diff{margin-top:var(--space-xs);background:var(--green-dim);border:1px solid rgba(108,190,69,.35);border-radius:var(--radius);padding:var(--space-sm) var(--space-md)}
-    .ebc-diff .ebc-num{color:var(--green-bright)}
-    .ebc-diff p{margin:.35rem 0 0;font-size:var(--text-sm);line-height:1.55;color:var(--ink-1)}
-    .ebc-work{margin-top:var(--space-sm);font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.7;color:var(--ink-3);overflow-wrap:anywhere}
+    /* Eventbrite fees calculator (page-scoped).
+       The thing being priced is a ticket, so the calculator is one: card stock laid on the
+       dark page and torn down the perforation. Your stub on the left, the fields you fill in;
+       the printed account on the right. The tear sits at 1 : phi, where a stub is cut. */
+    .ebc-hero{padding:var(--space-lg) 0 var(--space-md)}
+    .ebc-hero h1{font-family:var(--font-display);font-size:var(--text-h2);line-height:var(--leading-head);letter-spacing:-.015em;color:var(--ink-1);margin:0 0 var(--space-2xs)}
+    .ebc-lede{max-width:var(--measure);font-size:var(--text-deck);line-height:var(--leading-deck);color:var(--ink-2);margin:0}
+
+    /* The ticket. Its ink is set here and nowhere else on the site: a printed object quoted
+       onto a dark page, not a repaint of the brand. */
+    .ebc{
+      --stock:#efebe1;--stock-stub:#e3ded0;
+      --tink:#15171c;--tink-mid:#5a5f69;
+      --trule:rgba(21,23,28,.16);--trule-strong:rgba(21,23,28,.42);
+      position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);
+      margin-top:var(--space-lg);background:var(--stock);color:var(--tink);
+      box-shadow:0 30px 64px -30px rgba(0,0,0,.92);
+    }
+    /* Two punches where the tear starts and ends. 1/(1+phi) = 38.197% is the tear line. */
+    .ebc::before,.ebc::after{content:'';position:absolute;z-index:2;left:calc(38.197% - 9px);width:18px;height:18px;border-radius:50%;background:var(--bg)}
+    .ebc::before{top:-9px}
+    .ebc::after{bottom:-9px}
+
+    .ebc-stub{position:relative;display:flex;flex-direction:column;background:var(--stock-stub);padding:var(--space-md)}
+    .ebc-stub::after{content:'';position:absolute;z-index:1;top:0;right:-1px;width:2px;height:100%;background:repeating-linear-gradient(to bottom,var(--trule-strong) 0 4px,transparent 4px 9px)}
+    .ebc-stub label{display:block;font-family:var(--font-display);font-size:var(--text-xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tink-mid);margin-bottom:var(--space-sm)}
+    /* Written-in fields, not boxes: the value sits on a ruled line the way it does on a ticket. */
+    .ebc-stub input{display:block;width:100%;margin-top:.25rem;font:600 var(--text-md)/1.3 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;padding:.2rem .15rem;border:0;border-bottom:1px solid var(--trule-strong);border-radius:0;background:transparent;color:var(--tink)}
+    .ebc-stub input:focus{outline:2px solid var(--tink);outline-offset:2px}
+    .ebc-stub details{margin-top:var(--space-sm);border-top:1px solid var(--trule);padding-top:var(--space-sm)}
+    .ebc-stub summary{cursor:pointer;font-size:var(--text-sm);color:var(--tink)}
+    .ebc-stub details[open] summary{margin-bottom:var(--space-sm)}
+    .ebc-stub details input{font-size:var(--text-base)}
+    .ebc-small{font-size:var(--text-xs);line-height:1.5;color:var(--tink-mid);margin:0}
+    .ebc-issued{margin:auto 0 0;padding-top:var(--space-sm);border-top:1px solid var(--trule);font-size:var(--text-xs);line-height:1.5;color:var(--tink-mid)}
+
+    /* The printed account: label left, figure right, a hairline between entries. */
+    .ebc-body{padding:var(--space-md)}
+    .ebc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-sm);align-items:baseline;padding:var(--space-sm) 0;border-top:1px solid var(--trule)}
+    .ebc-row:first-child{border-top:0;padding-top:0}
+    .ebc-label{font-family:var(--font-display);font-size:var(--text-xs);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tink-mid)}
+    .ebc-num{font:700 var(--text-lg)/1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--tink);justify-self:end;white-space:nowrap}
+    .ebc-num small{font-size:var(--text-sm);font-weight:600;letter-spacing:0;color:var(--tink-mid)}
+    .ebc-row p{grid-column:1/-1;margin:.5rem 0 0;font-size:var(--text-sm);line-height:1.55;color:var(--tink-mid);max-width:34rem}
+    /* Ruled off and set larger, the way a total is: no colour needed to say which line matters. */
+    .ebc-diff{border-top:2px solid var(--tink);margin-top:var(--space-2xs)}
+    .ebc-diff .ebc-num{font-size:var(--text-xl)}
+    .ebc-diff p{color:var(--tink)}
+    .ebc-work{margin:var(--space-sm) 0 0;padding-top:var(--space-sm);border-top:1px solid var(--trule);font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.7;color:var(--tink-mid);overflow-wrap:anywhere}
+
     .ebc-cta{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md)}
     .ebc-prose{max-width:var(--measure-prose)}
     .ebc-prose p,.ebc-prose li{color:var(--ink-2);line-height:var(--leading-body)}
@@ -84,12 +105,22 @@
     .ebc-video figcaption{margin-top:var(--space-2xs);font-size:var(--text-sm);color:var(--ink-3)}
     .ebc-alt{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--space-lg);align-items:start}
     @media (max-width:860px){
-      .ebc,.ebc-alt{grid-template-columns:1fr}
+      .ebc{grid-template-columns:1fr}
+      /* A narrow ticket tears across instead of down. */
+      .ebc::before,.ebc::after{display:none}
+      .ebc-stub::after{top:auto;right:0;left:0;bottom:-1px;width:auto;height:2px;background:repeating-linear-gradient(to right,var(--trule-strong) 0 4px,transparent 4px 9px)}
+      .ebc-alt{grid-template-columns:1fr}
       .ebc-video{max-width:18rem}
     }
+    /* Too narrow for a label and a figure on one line: a long total used to run back over
+       its own label. A narrow receipt prints the figure under the label, so do that. */
+    @media (max-width:560px){
+      .ebc-row{grid-template-columns:1fr;row-gap:.15rem}
+      .ebc-num{justify-self:start;font-size:var(--text-md)}
+      .ebc-diff .ebc-num{font-size:var(--text-lg)}
+    }
     @media (max-width:480px){
-      .ebc-in,.ebc-out{padding:var(--space-sm)}
-      .ebc-diff{padding:var(--space-sm)}
+      .ebc-stub,.ebc-body{padding:var(--space-sm)}
       .ebc-table-wrap .article-table th,.ebc-table-wrap .article-table td{padding:.5rem .3rem}
     }
     </style>
@@ -104,39 +135,38 @@
 
     <main>
     <section class="ebc-hero"><div class="container">
-      <span class="ebc-kicker">US rates, read from eventbrite.com on October 14, 2026</span>
       <h1>Eventbrite fees calculator</h1>
       <p class="ebc-lede">Enter a ticket price and how many you expect to sell, and see Eventbrite's fees beside what the same sales cost through your own WordPress checkout.</p>
 
       <div class="ebc">
-        <form class="ebc-in" id="ebc-form" onsubmit="return false">
-          <div class="ebc-pair">
-            <label for="ebc-price">Ticket price ($)<input id="ebc-price" type="number" min="0" max="100000" step="0.01" value="25" inputmode="decimal"></label>
-            <label for="ebc-qty">Tickets sold<input id="ebc-qty" type="number" min="0" max="1000000" step="1" value="100" inputmode="numeric"></label>
-          </div>
+        <form class="ebc-stub" id="ebc-form" onsubmit="return false">
+          <label for="ebc-price">Ticket price ($)<input id="ebc-price" type="number" min="0" max="100000" step="0.01" value="25" inputmode="decimal"></label>
+          <label for="ebc-qty">Tickets sold<input id="ebc-qty" type="number" min="0" max="1000000" step="1" value="100" inputmode="numeric"></label>
           <p class="ebc-small">Change either number and the results update. One ticket per order, no sales tax.</p>
           <details>
             <summary>Not on Stripe? Change the card rate</summary>
-            <div class="ebc-pair">
-              <label for="ebc-pct">Percent<input id="ebc-pct" type="number" min="0" max="20" step="0.01" value="2.9" inputmode="decimal"></label>
-              <label for="ebc-fix">Per payment ($)<input id="ebc-fix" type="number" min="0" max="10" step="0.01" value="0.30" inputmode="decimal"></label>
-            </div>
+            <label for="ebc-pct">Percent<input id="ebc-pct" type="number" min="0" max="20" step="0.01" value="2.9" inputmode="decimal"></label>
+            <label for="ebc-fix">Per payment ($)<input id="ebc-fix" type="number" min="0" max="10" step="0.01" value="0.30" inputmode="decimal"></label>
             <p class="ebc-small">Starts at Stripe's standard US card rate. PayPal, Square and WooPayments publish their own; use the one on your account.</p>
           </details>
+          <p class="ebc-issued">US rates, read from eventbrite.com on October 14, 2026</p>
         </form>
 
-        <div class="ebc-out" aria-live="polite">
+        <div class="ebc-body" aria-live="polite">
           <div class="ebc-row">
-            <div class="ebc-head"><span class="ebc-label">Eventbrite's fees</span><span class="ebc-num" id="ebc-eb">$352.00</span></div>
+            <span class="ebc-label">Eventbrite's fees</span>
+            <span class="ebc-num" id="ebc-eb">$352.00</span>
             <p id="ebc-eb-split">$272.00 service fee + $80.00 payment processing on 100 tickets.</p>
             <p id="ebc-eb-each">$3.52 on each $25.00 ticket, so a buyer pays $28.52 at checkout unless you absorb the fees.</p>
           </div>
           <div class="ebc-row">
-            <div class="ebc-head"><span class="ebc-label">Your own WordPress checkout</span><span class="ebc-num"><span id="ebc-own">$103.00</span> <small>+ $79 once</small></span></div>
+            <span class="ebc-label">Your own WordPress checkout</span>
+            <span class="ebc-num"><span id="ebc-own">$103.00</span> <small>+ $79 once</small></span>
             <p id="ebc-own-split">Card processing at 2.9% + $0.30 a payment. Event Tickets Pro costs $79 once and takes nothing per ticket.</p>
           </div>
-          <div class="ebc-diff">
-            <div class="ebc-head"><span class="ebc-label">The difference</span><span class="ebc-num" id="ebc-diff">$170.00</span></div>
+          <div class="ebc-row ebc-diff">
+            <span class="ebc-label">The difference</span>
+            <span class="ebc-num" id="ebc-diff">$170.00</span>
             <p id="ebc-diff-text">That is on this event, after the $79. Each event like it after that: $249.00. At $25.00 a ticket the plugin has paid for itself by ticket 32.</p>
           </div>
           <p class="ebc-work" id="ebc-work">Service fee: 3.7% &times; $25.00 + $1.79 = $2.72 a ticket. Processing: 2.9% &times; $27.72 = $0.80. Card fee on your checkout: 2.9% &times; $25.00 + $0.30 = $1.03.</p>
