@@ -1720,10 +1720,40 @@ h1, h2, h3, h4 {
    Two columns divides the four evenly and gives the 16:10 art room to read. */
 .preview-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    /* Three cards, but not three equal things: the browser game is the only one you can
+       open without leaving the page, so it leads at phi and the other two stack beside it. */
+    grid-template-columns: 1.618fr 1fr;
     gap: var(--space-md);
     margin-bottom: var(--space-lg);
     align-items: stretch;
+}
+
+.preview-card--lead {
+    grid-row: span 2;
+}
+
+/* The lead card is twice as tall, so its stage fills the height instead of holding a
+   16:10 crop with dead space under the text, and the phone on it is sized to match. */
+.preview-card--lead .preview-img {
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 18rem;
+}
+
+/* Without this the text block and the stage both flex and split the extra height, which
+   parks a band of empty card under the paragraph. The text takes what it needs; the
+   stage takes the rest. */
+.preview-card--lead .preview-info {
+    flex: 0 0 auto;
+}
+
+.preview-card--lead .preview-stage img {
+    width: 46%;
+    margin-top: 8%;
+}
+
+.preview-card--lead .preview-info h3 {
+    font-size: 1.618rem;
 }
 
 .preview-card {
@@ -1802,11 +1832,25 @@ h1, h2, h3, h4 {
     color: var(--ink-2);
 }
 
+/* These five live in the nav already. As five identical centred pills they read as a
+   template's button row; as one quiet line they are what they are, a list of sections. */
 .preview-links {
     display: flex;
-    gap: 1rem;
-    justify-content: center;
     flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    row-gap: 0.35rem;
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+}
+
+.preview-links a {
+    color: var(--ink-2);
+}
+
+.preview-links a:hover {
+    color: var(--green-bright);
 }
 
 /* ============================================================
