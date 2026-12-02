@@ -2070,10 +2070,7 @@ h1, h2, h3, h4 {
 
 /* Software product showcase (no screenshots) */
 .product-showcase-image {
-    background:
-        radial-gradient(120% 130% at 80% 0%, rgba(45, 212, 191, 0.08), transparent 55%),
-        radial-gradient(130% 120% at 10% 100%, rgba(108, 190, 69, 0.12), transparent 55%),
-        var(--bg-raise);
+    background: var(--bg-raise);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2081,6 +2078,8 @@ h1, h2, h3, h4 {
     position: relative;
 }
 
+/* Graph paper, the ground an engineering drawing is made on. The two radial green
+   washes that used to sit over it were the stock gradient and nothing else. */
 .product-showcase-image::before {
     content: '';
     position: absolute;
@@ -2092,47 +2091,50 @@ h1, h2, h3, h4 {
     pointer-events: none;
 }
 
-.product-showcase-panel {
+/* Two of these products are code: a token and a detector, neither with a screen to
+   photograph. The panel used to be the name in big green type over the same sentence
+   that opens the card beside it. It is now the plate you would find on the side of the
+   thing — each figure against what it measures, and nothing that is already in the h3. */
+.spec-plate {
     position: relative;
-    text-align: center;
-    color: var(--ink-1);
-    padding: 2rem;
-    max-width: 340px;
+    width: min(100%, 26rem);
+    margin: 0;
+    padding: var(--space-md);
 }
 
-.product-showcase-panel .showcase-name {
-    display: block;
+.spec-plate > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    gap: var(--space-sm);
+    align-items: baseline;
+    padding: 0.62rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.spec-plate > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.spec-plate > div:last-child {
+    padding-bottom: 0;
+}
+
+.spec-plate dt {
     font-family: var(--font-display);
-    font-size: 2.6rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-    color: var(--green-bright);
-}
-
-.product-showcase-panel p {
-    font-size: 0.95rem;
-    color: var(--ink-2);
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-}
-
-.showcase-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    justify-content: center;
-}
-
-.showcase-stat {
-    font-family: var(--font-mono);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pill);
-    padding: 0.45rem 0.75rem;
-    font-size: 0.74rem;
+    font-size: var(--text-xs);
     font-weight: 600;
-    color: var(--green-bright);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.spec-plate dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--ink-1);
 }
 
 .portfolio-meta {
