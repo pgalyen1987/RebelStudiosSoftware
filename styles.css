@@ -4239,6 +4239,10 @@ a.tool-card:hover {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(20.6rem, 1fr));
     gap: var(--space-md);
+    /* Cards take their own height. Stretched to the tallest in the row, the two Pro
+       add-ons that have no screenshot yet opened a hole between paragraph and link
+       that read as a failed image rather than a short card. */
+    align-items: start;
 }
 
 .plug-card {
