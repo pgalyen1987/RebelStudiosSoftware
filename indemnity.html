@@ -141,6 +141,10 @@
                         <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
                     </div>
                 </div>
+                <figure class="product-figure">
+                    <img src="images/indemnity/escrow-state-machine.svg" width="720" height="445" loading="lazy" decoding="async" alt="Indemnity's escrow states: a transfer becomes Escrowed with an unlock time seven days out, then claim() releases it to the receiver less a 0.25% fee. dispute() drops it to Disputed, from which the Kleros jury and its ruling are drawn greyed out and dashed because no court whitelisted the contract; the only live exit is reclaimStuckDispute() after 180 days, which refunds the payer. An allowlisted exchange address bypasses escrow entirely.">
+                    <figcaption>Every state and transition above is read off <code>Indemnity.sol</code>; the 7-day window, the 0.25% fee and the 180-day reclaim are the deploy defaults in <code>scripts/deploy.js</code>. The greyed boxes are the half that was never switched on.</figcaption>
+                </figure>
             </div>
         </div>
     </section>

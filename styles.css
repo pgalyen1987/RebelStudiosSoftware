@@ -2094,7 +2094,9 @@ h1, h2, h3, h4 {
 /* Two of these products are code: a token and a detector, neither with a screen to
    photograph. The panel used to be the name in big green type over the same sentence
    that opens the card beside it. It is now the plate you would find on the side of the
-   thing — each figure against what it measures, and nothing that is already in the h3. */
+   thing — each figure against what it measures, and nothing that is already in the h3.
+   The drawings that replaced it on the product pages do NOT belong here: measured at this
+   column's 436px, their 10px type renders at 6px. */
 .spec-plate {
     position: relative;
     width: min(100%, 26rem);
@@ -2135,6 +2137,28 @@ h1, h2, h3, h4 {
     font-size: var(--text-sm);
     line-height: 1.4;
     color: var(--ink-1);
+}
+
+/* On a product page the figure gets a caption, because a chart with no stated source is
+   decoration. Both captions name the file the numbers were read from. */
+.product-figure {
+    margin: var(--space-lg) 0 0;
+}
+
+.product-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.product-figure figcaption {
+    margin-top: 0.62rem;
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    color: var(--ink-3);
+    max-width: 62ch;
 }
 
 .portfolio-meta {
