@@ -111,3 +111,97 @@ if fails:
     for p,m in fails: print('  %-46s %s'%(p,m))
     sys.exit(1)
 print('PASS: every licence price claim matches the live checkout payload')
+
+# ---------------------------------------------------------------------------
+# Structured data (JSON-LD). The prose audit above runs on a body with every
+# <script> block STRIPPED, so it was blind to schema.org Offers by construction
+# -- and that is where four pages still stated a bare "$79" for a licence that
+# renews yearly. A machine-readable price is a price claim; it gets the same gate.
+# Fails on any Offer price it cannot attribute: a silent skip reads like a pass.
+#
+# Scope, learned by watching this check misfire 16 times on its first run: a page
+# is only making a claim about a renewing licence if its structured data states a
+# PAID price for that product. A free-plugin page at $0, a blog post, the fee
+# calculator and a BreadcrumbList block state no such price and are out of scope;
+# requiring both prices of them flagged six innocent pages. Judged per PAGE, not
+# per block, so a page with two ld+json blocks is not reported twice.
+import json
+LDBLOCK=re.compile(r'<script type="application/ld\+json">(.*?)</script>',re.S)
+ANNUAL={n:a for n,(a,l,_) in PRODUCTS.items() if a}
+LIFE={n:l for n,(a,l,_) in PRODUCTS.items() if a}   # Freemius-sold (renewing) only
+ldfails=[];ldchecked=0;ldpages=0
+
+def iter_offers(node):
+    """Offer objects at any depth: offers may be a dict, a list, or nested."""
+    if isinstance(node,dict):
+        if node.get('@type')=='Offer': yield node
+        for v in node.values(): yield from iter_offers(v)
+    elif isinstance(node,list):
+        for v in node: yield from iter_offers(v)
+
+def billing_of(offer):
+    """(has_period, unitCode, billingDuration) from the offer's price spec."""
+    ps=offer.get('priceSpecification') or {}
+    if isinstance(ps,list): ps=ps[0] if ps else {}
+    unit=ps.get('unitCode'); dur=ps.get('billingDuration')
+    return (unit is not None or dur is not None),unit,dur
+
+for page in sorted(glob.glob('*.html')+glob.glob('tools/*.html')):
+    raw=open(page,encoding='utf-8',errors='replace').read()
+    blocks=LDBLOCK.findall(raw)
+    if not blocks: continue
+    offers=[]
+    for blk in blocks:
+        try: d=json.loads(blk)
+        except Exception as e:
+            ldfails.append((page,'ld+json does not parse: %s'%e)); continue
+        offers+=list(iter_offers(d))
+    # which product? the plan this page checks out to, else the filename
+    linked={PLAN_OF['%s/%s'%(a,b)] for a,b in
+            re.findall(r'checkout\.freemius\.com/plugin/(\d+)/plan/(\d+)',raw)
+            if '%s/%s'%(a,b) in PLAN_OF}
+    prod=list(linked)[0] if len(linked)==1 else None
+    if prod is None:
+        slug=os.path.basename(page).replace('.html','').replace('-','')
+        hit=[n for n in PRODUCTS if n.lower().replace(' ','') in slug.lower()]
+        prod=hit[0] if len(hit)==1 else None
+    if prod is None or prod not in ANNUAL: continue
+    ann,life=ANNUAL[prod],LIFE[prod]
+    paid=[]
+    for o in offers:
+        if 'price' not in o: continue
+        try: val=float(str(o['price']).replace(',',''))
+        except ValueError:
+            ldfails.append((page,'Offer price %r is not a number'%o['price'])); continue
+        if val==0: continue          # a free tier advertised alongside Pro
+        paid.append(val); ldchecked+=1
+        has,unit,dur=billing_of(o)
+        if val==ann:
+            if not has:
+                ldfails.append((page,'Offer price "%g" for %s states NO billing period, '
+                  'but that is the ANNUAL price - a machine reads it as a one-off $%g'
+                  %(val,prod,val)))
+            elif unit!='ANN' or dur!=1:
+                ldfails.append((page,'Offer $%g for %s bills unitCode=%r duration=%r, '
+                  'expected ANN/1'%(val,prod,unit,dur)))
+        elif val==life:
+            if has:
+                ldfails.append((page,"Offer $%g is %s's LIFETIME price but carries a "
+                  "billing period (%r/%r)"%(val,prod,unit,dur)))
+        else:
+            ldfails.append((page,'Offer price "%g" on a %s page matches neither its '
+              'annual ($%g) nor its lifetime ($%g) price'%(val,prod,ann,life)))
+    if not paid: continue            # states no paid price: claims nothing, out of scope
+    ldpages+=1
+    for want,label in ((ann,'annual'),(life,'lifetime')):
+        if want not in paid:
+            ldfails.append((page,"structured data states a paid price for %s but omits "
+              "its %s price ($%g), so that purchase option is invisible to machines"
+              %(prod,label,want)))
+print('structured data: %d Offer price(s) on %d page(s) that sell a renewing licence'
+      %(ldchecked,ldpages))
+if ldfails:
+    print('\n%d STRUCTURED-DATA PROBLEM(S):'%len(ldfails))
+    for p,m in ldfails: print('  %-46s %s'%(p,m))
+    sys.exit(1)
+print('PASS: every schema.org Offer states a period that matches the live payload')
