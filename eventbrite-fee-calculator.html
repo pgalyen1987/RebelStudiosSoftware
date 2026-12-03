@@ -136,13 +136,13 @@
     <main>
     <section class="ebc-hero"><div class="container">
       <h1>Eventbrite fees calculator</h1>
-      <p class="ebc-lede">Enter a ticket price and how many you expect to sell, and see Eventbrite's fees beside what the same sales cost through your own WordPress checkout.</p>
+      <p class="ebc-lede">Enter a ticket price and how many tickets you expect to sell in a year, and see Eventbrite's fees beside what the same year of sales costs through your own WordPress checkout.</p>
 
       <div class="ebc">
         <form class="ebc-stub" id="ebc-form" onsubmit="return false">
           <label for="ebc-price">Ticket price ($)<input id="ebc-price" type="number" min="0" max="100000" step="0.01" value="25" inputmode="decimal"></label>
-          <label for="ebc-qty">Tickets sold<input id="ebc-qty" type="number" min="0" max="1000000" step="1" value="100" inputmode="numeric"></label>
-          <p class="ebc-small">Change either number and the results update. One ticket per order, no sales tax.</p>
+          <label for="ebc-qty">Tickets sold a year<input id="ebc-qty" type="number" min="0" max="1000000" step="1" value="100" inputmode="numeric"></label>
+          <p class="ebc-small">Change either number and the results update. One ticket per order, no sales tax. Totals are a year of sales, because the licence is annual.</p>
           <details>
             <summary>Not on Stripe? Change the card rate</summary>
             <label for="ebc-pct">Percent<input id="ebc-pct" type="number" min="0" max="20" step="0.01" value="2.9" inputmode="decimal"></label>
@@ -154,26 +154,26 @@
 
         <div class="ebc-body" aria-live="polite">
           <div class="ebc-row">
-            <span class="ebc-label">Eventbrite's fees</span>
+            <span class="ebc-label">Eventbrite's fees for the year</span>
             <span class="ebc-num" id="ebc-eb">$352.00</span>
             <p id="ebc-eb-split">$272.00 service fee + $80.00 payment processing on 100 tickets.</p>
             <p id="ebc-eb-each">$3.52 on each $25.00 ticket, so a buyer pays $28.52 at checkout unless you absorb the fees.</p>
           </div>
           <div class="ebc-row">
             <span class="ebc-label">Your own WordPress checkout</span>
-            <span class="ebc-num"><span id="ebc-own">$103.00</span> <small>+ $79 once</small></span>
-            <p id="ebc-own-split">Card processing at 2.9% + $0.30 a payment. Event Tickets Pro costs $79 once and takes nothing per ticket.</p>
+            <span class="ebc-num"><span id="ebc-own">$103.00</span> <small>+ $79/year</small></span>
+            <p id="ebc-own-split">Card processing at 2.9% + $0.30 a payment. Event Tickets Pro is $79 a year and takes nothing per ticket.</p>
           </div>
           <div class="ebc-row ebc-diff">
             <span class="ebc-label">The difference</span>
             <span class="ebc-num" id="ebc-diff">$170.00</span>
-            <p id="ebc-diff-text">That is on this event, after the $79. Each event like it after that: $249.00. At $25.00 a ticket the plugin has paid for itself by ticket 32.</p>
+            <p id="ebc-diff-text">That is one year of these sales: $249.00 less in fees, less the $79 licence. Every later year is the same, because the licence renews. At $25.00 a ticket the licence is covered by ticket 32 of the year. The $237 lifetime licence costs what three years of renewals cost, and nothing after that.</p>
           </div>
           <p class="ebc-work" id="ebc-work">Service fee: 3.7% &times; $25.00 + $1.79 = $2.72 a ticket. Processing: 2.9% &times; $27.72 = $0.80. Card fee on your checkout: 2.9% &times; $25.00 + $0.30 = $1.03.</p>
         </div>
       </div>
       <div class="ebc-cta">
-        <a class="btn btn-primary" href="https://rebelstudios.gumroad.com/l/cowxt" target="_blank" rel="noopener">Buy Event Tickets Pro &middot; $79</a>
+        <a class="btn btn-primary" href="https://checkout.freemius.com/plugin/44279/plan/79659/" target="_blank" rel="noopener">Buy Event Tickets Pro &middot; $79 / year</a>
         <a class="btn btn-secondary" href="wc-events-pro.html">How the plugin works</a>
       </div>
     </div></section>
@@ -228,11 +228,11 @@
         <div class="ebc-prose">
           <h2>An Eventbrite alternative for WordPress</h2>
           <p>Event Tickets Pro is our plugin for selling tickets from a WordPress site through WooCommerce, the store plugin a lot of WordPress sites already run. You give an event a price, or several ticket types with their own prices and seat limits. Buyers pay at your checkout with whatever payment gateway you have connected, and when the order is paid the buyer gets a QR ticket for each seat by email. At the door, someone logged in to your site as an editor or administrator scans it with a phone camera to check them in.</p>
-          <p>It costs $79 once. We take nothing per ticket. Your card processor's fee still applies, the same as on anything else your site sells.</p>
+          <p>It costs $79 a year for one site, or $237 once for a lifetime licence. We take nothing per ticket. Your card processor's fee still applies, the same as on anything else your site sells.</p>
           <p>It does less than Eventbrite. Nobody browsing a marketplace will find your event through it, and it has no seat maps, recurring events or season passes. You need WooCommerce with a payment gateway set up.</p>
           <p>If you are weighing the move, <a href="blog-sell-event-tickets-wordpress.html">what selling tickets on WordPress actually involves</a> walks through the parts no fee comparison covers: what a ticket has to do, the ordering problem that breaks homemade ticketing, and check-in at the door.</p>
           <div class="ebc-cta">
-            <a class="btn btn-primary" href="https://rebelstudios.gumroad.com/l/cowxt" target="_blank" rel="noopener">Buy &middot; $79</a>
+            <a class="btn btn-primary" href="https://checkout.freemius.com/plugin/44279/plan/79659/" target="_blank" rel="noopener">Buy &middot; $79 / year</a>
             <a class="btn btn-secondary" href="wc-events-pro.html">Read the product page</a>
           </div>
         </div>
@@ -295,12 +295,15 @@
         $('ebc-eb-split').textContent=usd(n*sc)+' service fee + '+usd(n*fc)+' payment processing on '+n.toLocaleString('en-US')+' ticket'+(n===1?'':'s')+'.';
         $('ebc-eb-each').textContent=usd(sc+fc)+' on each '+price+' ticket, so a buyer pays '+usd(pc+sc+fc)+' at checkout unless you absorb the fees.';
         $('ebc-own').textContent=usd(own);
-        $('ebc-own-split').textContent='Card processing at '+(bp/100)+'% + '+usd(fixc)+' a payment. Event Tickets Pro costs $79 once and takes nothing per ticket.';
+        $('ebc-own-split').textContent='Card processing at '+(bp/100)+'% + '+usd(fixc)+' a payment. Event Tickets Pro is $79 a year and takes nothing per ticket.';
         $('ebc-diff').textContent=usd(eb-own-7900);
         var t;
         if(per>0){
           var k=Math.ceil(7900/per);
-          t=(eb-own-7900<0?'The $79 is not covered on this event yet. ':'That is on this event, after the $79. ')+'Each event like it after that: '+usd(eb-own)+'. At '+price+' a ticket the plugin has paid for itself by ticket '+k.toLocaleString('en-US')+'.';
+          t=(eb-own-7900<0
+              ?'A year of these sales saves '+usd(eb-own)+' in fees, which does not cover the $79 licence yet. '
+              :'That is one year of these sales: '+usd(eb-own)+' less in fees, less the $79 licence. Every later year is the same, because the licence renews. ')
+            +'At '+price+' a ticket the licence is covered by ticket '+k.toLocaleString('en-US')+' of the year. The $237 lifetime licence costs what three years of renewals cost, and nothing after that.';
         } else {
           t='At this card rate your own checkout costs more per ticket than Eventbrite, so the plugin never pays for itself on fees alone.';
         }
