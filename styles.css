@@ -3035,6 +3035,13 @@ h1, h2, h3, h4 {
     flex-wrap: wrap;
 }
 
+/* Price and terms under a product CTA: the objection answered where the click happens. */
+.article-footer-note {
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+    margin-top: 0.75rem;
+}
+
 .article-share {
     display: flex;
     align-items: center;
