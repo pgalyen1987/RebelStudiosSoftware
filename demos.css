@@ -12,4 +12,5 @@
 .demo-steps li{color:var(--ink-2);padding-left:1.6rem;position:relative;font-size:.95rem;line-height:1.5}
 .demo-steps li::before{content:counter(n);counter-increment:n;position:absolute;left:0;top:.05rem;width:1.15rem;height:1.15rem;border-radius:999px;border:1px solid var(--line);font-size:.7rem;display:grid;place-items:center;color:var(--ink-3)}
 .demo-steps{counter-reset:n}
+.demo-buy{margin-top:1.75rem}
 .demo-limit{margin-top:2rem;color:var(--ink-3);font-size:.9rem;line-height:1.5}
