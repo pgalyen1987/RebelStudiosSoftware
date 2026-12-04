@@ -631,14 +631,36 @@ function showSlide(carouselId, index) {
 }
 
 
+/* Where a click leaves us for something with a price on it. gate402 and the $1 tool
+   pages were the only destinations we tracked, so every click toward the products
+   that actually carry a price went unrecorded. trade-guard.pro serves no analytics
+   of its own, which makes our own outbound click the only place that handoff exists. */
+var PAID_DESTINATIONS = [
+  [/freemius\.com/i, 'freemius_checkout'],
+  [/trade-guard\.pro/i, 'trade_guard'],
+  [/apps\.apple\.com/i, 'app_store'],
+  [/play\.google\.com/i, 'play_store'],
+  [/gumroad\.com/i, 'gumroad']
+];
+
+function paidDestination(href) {
+  for (var i = 0; i < PAID_DESTINATIONS.length; i++) {
+    if (PAID_DESTINATIONS[i][0].test(href)) return PAID_DESTINATIONS[i][1];
+  }
+  return null;
+}
+
 /* GA4 funnel tracking: fire an event when a visitor clicks toward a paid tool. */
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]');
   if (!a || typeof gtag !== 'function') return;
   var href = a.href || '';
   var txt = (a.textContent || '').trim().slice(0, 80);
+  var paid = paidDestination(href);
   if (/gate402\.app/i.test(href)) {
     gtag('event', 'tool_click', { link_url: href, link_text: txt, from_page: location.pathname, destination: 'gate402' });
+  } else if (paid) {
+    gtag('event', 'paid_click', { link_url: href, link_text: txt, from_page: location.pathname, destination: paid });
   } else if (/\/tools\//i.test(href)) {
     gtag('event', 'tool_page_click', { link_url: href, link_text: txt, from_page: location.pathname, destination: 'internal_tool_page' });
   }
