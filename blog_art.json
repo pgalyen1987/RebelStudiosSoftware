@@ -614,5 +614,17 @@
     "html": "art/removing-readme-tags-cost-nine-placings.html",
     "alt": "Ten readme tags swapped on two WordPress.org plugins. Nine phrases that lost a tag slot and the placing each lost: deli 6 to 9, bistro 8 to 11, pizzeria 9 to 13, brewery 12 to 14, church members 32 to 39, club membership 42 to 50, alumni directory 9 to 10, congregation 8 to 9, society members 6 to 7. Beside them the nine tags that took those slots: eight absent from fields of 503 to 3,082 plugins, and table reservations at 65 of 413.",
     "image": "images/blog/removing-readme-tags-cost-nine-placings.png"
+  },
+  "knowledge-was-the-power-that-didnt-run-out": {
+    "kind": "diagram",
+    "html": "art/knowledge-was-the-power-that-didnt-run-out.html",
+    "alt": "Two gates stand in front of a frontier model and only one gets discussed. Gate one, the cap: decided by a committee, answer is yes or no, cleared once, no published appeal, written about constantly. Gate two, the meter: decided by your balance, never refuses but charges, cleared on every single query, the appeal is to earn more, and it is called pricing. Epoch AI counts thirteen US sites at roughly 15 percent of about 15 million H100-equivalents and tracks five developers as frontier.",
+    "image": "images/blog/knowledge-was-the-power-that-didnt-run-out.png"
+  },
+  "he-predicted-stablecoins": {
+    "kind": "diagram",
+    "html": "art/he-predicted-stablecoins.html",
+    "alt": "Toffler forecast dispersal in 1990 and dispersal arrived at one layer only. Issuance dispersed: thousands of distinct currencies, no permission needed to mint, near-zero cost to launch. Control concentrated: one firm custodies roughly 80 to 84 percent of US spot Bitcoin ETF assets, two issuers hold roughly 83 to 85 percent of stablecoin supply, the top two mining pools run roughly 45 to 50 percent of Bitcoin hashrate and the top four exceed 70 percent, and only about 0.5 percent of stablecoin transfers are classified as payments.",
+    "image": "images/blog/he-predicted-stablecoins.png"
   }
 }

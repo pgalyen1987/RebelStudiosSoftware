@@ -5,13 +5,27 @@
     <link>https://rebelstudiossoftware.com/blog.html</link>
     <description>What we broke, measured and fixed while building Rebel Studios: security, AI agents, WordPress and apps.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 -0000</lastBuildDate>
     <atom:link href="https://rebelstudiossoftware.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://rebelstudiossoftware.com/images/og-image.png</url>
       <title>Rebel Studios Software</title>
       <link>https://rebelstudiossoftware.com/</link>
     </image>
+    <item>
+      <title>He Predicted Stablecoins and We Built Bitcoin</title>
+      <link>https://rebelstudiossoftware.com/blog-he-predicted-stablecoins.html</link>
+      <guid isPermaLink="true">https://rebelstudiossoftware.com/blog-he-predicted-stablecoins.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 -0000</pubDate>
+      <description>Toffler&amp;#x27;s 1990 money forecast went three for four. The miss was the issuer, and it matters: the issuerless money became an asset while the issued money took the payment volume.</description>
+    </item>
+    <item>
+      <title>Knowledge Was the Power That Didn&amp;#x27;t Run Out</title>
+      <link>https://rebelstudiossoftware.com/blog-knowledge-was-the-power-that-didnt-run-out.html</link>
+      <guid isPermaLink="true">https://rebelstudiossoftware.com/blog-knowledge-was-the-power-that-didnt-run-out.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 -0000</pubDate>
+      <description>Toffler ranked knowledge above wealth because it does not deplete. Metered AI undoes exactly that. On the vetting cap, the billing meter, and which one is really rationing you.</description>
+    </item>
     <item>
       <title>Removing five readme tags cost us nine search placings</title>
       <link>https://rebelstudiossoftware.com/blog-removing-readme-tags-cost-nine-placings.html</link>
