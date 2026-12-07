@@ -902,50 +902,118 @@ h1, h2, h3, h4 {
     overflow: hidden;
 }
 
-/* drifting aurora blobs */
+/* ------------------------------------------------------------
+   Carbon fibre, seen across the surface rather than face-on
+   ------------------------------------------------------------
+   A real 2x2 twill, not a crosshatch: the tows alternate in a checker at twice the cell size,
+   and the filament striations run at +/-45deg over them. What sells it as a close-up is that it
+   is NOT straight on -- the weave sits on a plane tipped away from the eye, so the cells
+   foreshorten and tighten as they recede, and it is rotated a little in-plane because nothing
+   photographed by hand is ever perfectly square to the lens.
+   The mask doubles as depth of field: the far field falls away to the page's near-black, which
+   is also what keeps the hero text on flat ground and legible.
+   Proportions are phi, like the radius scale above: the specular band peaks at 1/phi^2 (38.2%)
+   across, and the weave is mostly spent by 1/phi (61.8%) up the hero. */
 .hero-background {
     position: absolute;
     inset: 0;
     z-index: 0;
     overflow: hidden;
-}
-
-.hero-background::before,
-.hero-background::after {
-    content: '';
-    position: absolute;
-    width: 55vw;
-    height: 55vw;
-    max-width: 780px;
-    max-height: 780px;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.5;
-    will-change: transform;
+    /* The tow pitch in the NEAR field. Perspective shrinks it from here backwards. */
+    --cf-cell: 26px;
+    /* Measured 2026-12-07: at #121722/#080b12 the near field came out sd 5.5 on an 8-bit grey --
+       real modulation, but under the ~12-15 a texture needs before the eye calls it a surface.
+       Widened the tows instead of reaching for opacity on the layers above. */
+    --cf-tow-a: #1e2533;
+    --cf-tow-b: #070a10;
 }
 
 .hero-background::before {
-    top: -22%;
-    right: -12%;
-    background: radial-gradient(circle at 40% 40%, rgba(108, 190, 69, 0.35), transparent 65%);
-    animation: drift-a 16s ease-in-out infinite alternate;
+    content: '';
+    position: absolute;
+    /* Oversized so the tipped plane still covers the hero once perspective pulls it in. */
+    left: -60%;
+    right: -60%;
+    bottom: -14%;
+    height: 185%;
+    background-color: var(--cf-tow-b);
+    background-image:
+        /* the sheen raking across the weave */
+        linear-gradient(97deg,
+            transparent 0%,
+            rgba(214, 232, 255, 0.07) 38.2%,
+            rgba(214, 232, 255, 0.02) 56%,
+            transparent 72%),
+        /* filaments, one tow direction */
+        repeating-linear-gradient(45deg,
+            rgba(226, 238, 255, 0.14) 0 1px, transparent 1px 3px),
+        /* filaments, the crossing tow */
+        repeating-linear-gradient(-45deg,
+            rgba(226, 238, 255, 0.10) 0 1px, transparent 1px 3px),
+        /* the 2x2 tow checker itself */
+        conic-gradient(from 90deg at 50% 50%,
+            var(--cf-tow-a) 0 25%, var(--cf-tow-b) 0 50%,
+            var(--cf-tow-a) 0 75%, var(--cf-tow-b) 0 100%);
+    background-size:
+        auto,
+        auto,
+        auto,
+        calc(var(--cf-cell) * 2) calc(var(--cf-cell) * 2);
+    /* `overlay` is close to a no-op on a near-black base -- it was why the first pass measured
+       almost flat. `screen` lifts, which is what a filament catching the light actually does. */
+    background-blend-mode: screen, screen, screen, normal;
+    transform:
+        perspective(620px)
+        rotateX(52deg)
+        rotate(-7deg)
+        scale(1.08);
+    transform-origin: 50% 100%;
+    /* Depth of field + handing the hero text flat ground to sit on. */
+    mask-image: linear-gradient(to top,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.86) 26%,
+        rgba(0, 0, 0, 0.42) 48%,
+        transparent 61.8%);
+    -webkit-mask-image: linear-gradient(to top,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.86) 26%,
+        rgba(0, 0, 0, 0.42) 48%,
+        transparent 61.8%);
 }
 
+/* One green rake light, low and off to the side, so the weave is lit by the brand rather than
+   decorated with it. This is the only thing here that moves. */
 .hero-background::after {
-    bottom: -30%;
+    content: '';
+    position: absolute;
+    bottom: -34%;
     left: -14%;
-    background: radial-gradient(circle at 60% 60%, rgba(45, 212, 191, 0.22), transparent 65%);
-    animation: drift-b 20s ease-in-out infinite alternate;
+    width: 55vw;
+    height: 55vw;
+    max-width: 760px;
+    max-height: 760px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.42;
+    background: radial-gradient(circle at 55% 55%, var(--green-glow), transparent 66%);
+    animation: drift-a 19s ease-in-out infinite alternate;
+    will-change: transform;
 }
 
 @keyframes drift-a {
     from { transform: translate(0, 0) scale(1); }
-    to   { transform: translate(-8%, 10%) scale(1.15); }
+    to   { transform: translate(9%, -7%) scale(1.12); }
 }
 
-@keyframes drift-b {
-    from { transform: translate(0, 0) scale(1.1); }
-    to   { transform: translate(10%, -8%) scale(0.95); }
+@media (prefers-reduced-motion: reduce) {
+    .hero-background::after { animation: none; }
+}
+
+/* A phone gets a finer pitch: the plane is far narrower there, and 26px tows read as stripes
+   rather than a weave once the viewport stops being wide enough to show the checker repeat. */
+@media (max-width: 640px) {
+    .hero-background { --cf-cell: 17px; }
+    .hero-background::before { transform: perspective(520px) rotateX(55deg) rotate(-5deg) scale(1.12); }
 }
 
 /* blueprint grid */
@@ -5048,7 +5116,12 @@ a.tool-card.is-paused:hover { transform: none; }
 .hero-devices { margin-bottom: var(--space-lg); }
 .hero-devices figcaption {
     position: absolute; left: 0; right: 0; top: 100%; margin-top: var(--space-sm); text-align: right;
-    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-3);
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    /* --ink-2, not --ink-3 like the other captions: this one alone sits on the lit near field of
+       the carbon weave, not on --bg. Measured 2026-12-07 at this exact rect: --ink-3 gave 4.19:1
+       and 3.03:1 over the specular peaks, under the 4.5:1 small text needs; --ink-2 gives 5.2:1.
+       The ground got brighter, so the text on it has to. */
+    color: var(--ink-2);
 }
 @media (max-width: 1024px) { .hero-devices { margin: 0 auto var(--space-lg); max-width: 380px; } .hero-devices figcaption { text-align: center; } }
 /* Home "Recent work": app cards show a real phone screen rising out of a tinted stage */
