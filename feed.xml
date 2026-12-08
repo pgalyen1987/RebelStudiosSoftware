@@ -5,13 +5,20 @@
     <link>https://rebelstudiossoftware.com/blog.html</link>
     <description>What we broke, measured and fixed while building Rebel Studios: security, AI agents, WordPress and apps.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 -0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 -0000</lastBuildDate>
     <atom:link href="https://rebelstudiossoftware.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://rebelstudiossoftware.com/images/og-image.png</url>
       <title>Rebel Studios Software</title>
       <link>https://rebelstudiossoftware.com/</link>
     </image>
+    <item>
+      <title>Your Premium Plugin's Folder Name Is Not in Your Code</title>
+      <link>https://rebelstudiossoftware.com/blog-premium-plugin-folder-name.html</link>
+      <guid isPermaLink="true">https://rebelstudiossoftware.com/blog-premium-plugin-folder-name.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0000</pubDate>
+      <description>The folder your premium WordPress plugin installs into is set by a field in your plugin store, not by your code. Two of ours collided: WordPress refused the second install, then offered to delete the first. What it does, and the one command that tells you if you have it.</description>
+    </item>
     <item>
       <title>He Predicted Stablecoins and We Built Bitcoin</title>
       <link>https://rebelstudiossoftware.com/blog-he-predicted-stablecoins.html</link>

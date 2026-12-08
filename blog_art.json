@@ -626,5 +626,11 @@
     "html": "art/he-predicted-stablecoins.html",
     "alt": "Toffler forecast dispersal in 1990 and dispersal arrived at one layer only. Issuance dispersed: thousands of distinct currencies, no permission needed to mint, near-zero cost to launch. Control concentrated: one firm custodies roughly 80 to 84 percent of US spot Bitcoin ETF assets, two issuers hold roughly 83 to 85 percent of stablecoin supply, the top two mining pools run roughly 45 to 50 percent of Bitcoin hashrate and the top four exceed 70 percent, and only about 0.5 percent of stablecoin transfers are classified as payments.",
     "image": "images/blog/he-predicted-stablecoins.png"
+  },
+  "premium-plugin-folder-name": {
+    "kind": "diagram",
+    "html": "art/premium-plugin-folder-name.html",
+    "alt": "Four premium WordPress plugin zips bought from our own Freemius store, with the root folder each one unpacks into. Three carry their own product's name: checkout-brasil-for-woocommerce-premium, event-tickets-pro-premium, restaurant-pro-premium. The fourth, the shipping rates plugin, unpacks into invoice-documents-for-woocommerce-premium, another product's folder. The folder name is set by a field in the store dashboard, not by the repository.",
+    "image": "images/blog/premium-plugin-folder-name.png"
   }
 }

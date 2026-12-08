@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="art.css">
+<!-- blog-premium-plugin-folder-name: four delivered premium zips, their root folders, and the one that carries another product's name. -->
+<style>
+  .wrap{position:absolute;inset:46px 54px 48px;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
+  h1{font:600 42px/1.12 'Space Grotesk',sans-serif;letter-spacing:-.018em;color:var(--ink1)}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{margin-top:11px;font:500 13px/1.6 'JetBrains Mono',monospace;color:var(--ink3)}
+  .cap{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.09em;text-transform:uppercase;
+       color:var(--ink3);margin-bottom:10px}
+  .mid{align-self:center}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  /* phi: the folder column gets 1.618 of the file column -- the folder is the finding */
+  .r{display:grid;grid-template-columns:1fr 1.618fr;align-items:center;gap:18px;
+     border:1px solid var(--line);border-radius:7px;padding:11px 14px;
+     font:400 14px/1.25 'JetBrains Mono',monospace;color:var(--ink2)}
+  .r .v{font-weight:600;color:var(--ink1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ok{background:var(--greenbg);border-color:rgba(108,190,69,.40)}
+  .ok .v{color:var(--green2)}
+  .bad{background:var(--redbg);border-color:rgba(240,113,106,.46)}
+  .bad .v{color:var(--red)}
+  .bad .tag{font-size:11px;font-weight:600;color:var(--red);letter-spacing:.04em}
+  .kicker{border-top:1px solid var(--line);padding-top:16px;
+          font:500 19px/1.4 'Space Grotesk',sans-serif;color:var(--ink2)}
+  .kicker b{color:var(--ink1);font-weight:600}
+</style>
+<div class="wrap">
+  <div>
+    <h1>Four paid plugins, bought from our own store. <em>Two of them install into one folder.</em></h1>
+    <p class="sub">root directory inside each zip the buyer&rsquo;s own download link served &middot; 2026-12-08</p>
+  </div>
+  <div class="mid">
+    <div class="cap">delivered zip &rarr; where WordPress unpacks it</div>
+    <div class="rows">
+      <div class="r ok"><span class="k">44283.zip</span><span class="v">checkout-brasil-for-woocommerce-premium/</span></div>
+      <div class="r ok"><span class="k">44279.zip</span><span class="v">event-tickets-pro-premium/</span></div>
+      <div class="r ok"><span class="k">44280.zip</span><span class="v">restaurant-pro-premium/</span></div>
+      <div class="r bad"><span class="k">44282.zip <span class="tag">&larr; shipping rates</span></span><span class="v">invoice-documents-for-woocommerce-premium/</span></div>
+    </div>
+  </div>
+  <p class="kicker">That folder name is set by a field in the <b>store dashboard</b>, not by your repo &mdash; so nothing on a developer&rsquo;s machine ever disagrees.</p>
+</div>
