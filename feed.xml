@@ -5,13 +5,20 @@
     <link>https://rebelstudiossoftware.com/blog.html</link>
     <description>What we broke, measured and fixed while building Rebel Studios: security, AI agents, WordPress and apps.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 -0000</lastBuildDate>
     <atom:link href="https://rebelstudiossoftware.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://rebelstudiossoftware.com/images/og-image.png</url>
       <title>Rebel Studios Software</title>
       <link>https://rebelstudiossoftware.com/</link>
     </image>
+    <item>
+      <title>The Account of the Future Is a Person and an AI, Out in the Open</title>
+      <link>https://rebelstudiossoftware.com/blog-person-and-ai-account.html</link>
+      <guid isPermaLink="true">https://rebelstudiossoftware.com/blog-person-and-ai-account.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 -0000</pubDate>
+      <description>Our studio account already posts to five networks on a timer while a person sets the voice. Ghostwriters, Hatsune Miku and 'Sent from my iPhone' got here first. The honest future isn't human-versus-bot; it's a disclosed person-and-AI account, and here is where the line sits.</description>
+    </item>
     <item>
       <title>Your Premium Plugin's Folder Name Is Not in Your Code</title>
       <link>https://rebelstudiossoftware.com/blog-premium-plugin-folder-name.html</link>

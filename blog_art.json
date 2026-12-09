@@ -1,4 +1,10 @@
 {
+  "person-and-ai-account": {
+    "kind": "diagram",
+    "html": "art/person-and-ai-account.html",
+    "alt": "A diagram of a hybrid account: a bright-green panel labelled PERSON, the editor who sets the voice, decides positions and is answerable by name, connected by an arrow to a dimmer panel labelled MODEL, the amplifier that drafts posts and sends them on a timer but never a DM or a payment, feeding five network chips for Bluesky, Mastodon, LinkedIn, X and Farcaster, with a pill reading disclosed: co-run with AI.",
+    "image": "images/blog/person-and-ai-account.png"
+  },
   "test-fetchai-uagents": {
     "kind": "diagram",
     "html": "art/test-fetchai-uagents.html",

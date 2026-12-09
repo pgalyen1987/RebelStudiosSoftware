@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex">
+<style>
+  @font-face { font-family:'Space Grotesk'; src:url('/fonts/space-grotesk-latin.woff2') format('woff2'); font-weight:300 700; font-display:block; }
+  @font-face { font-family:'Inter'; src:url('/fonts/inter-latin.woff2') format('woff2'); font-weight:300 700; font-display:block; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1200px; height:630px; }
+  body {
+    background:
+      radial-gradient(900px 480px at 92% 112%, rgba(108,190,69,0.14), transparent 60%),
+      #07090f;
+    color:#eef1f7;
+    font-family:'Inter',system-ui,sans-serif;
+    padding:58px 72px 52px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow { font-size:15px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:#8fe05a; }
+  h1 {
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:46px; line-height:1.08; letter-spacing:-.02em;
+    margin-top:14px; max-width:980px;
+  }
+  .flow { display:flex; align-items:stretch; gap:22px; margin-top:6px; }
+  .card { border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:10px; }
+  .person { flex:1.618; background:linear-gradient(150deg,rgba(108,190,69,.18),rgba(143,224,90,.05)); border:1.5px solid #6cbe45; box-shadow:0 0 30px rgba(143,224,90,.14); }
+  .model { flex:1; background:#161c28; border:1.5px solid #333c4d; }
+  .role { font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+  .person .role { color:#8fe05a; }
+  .model .role { color:#8b94a7; }
+  .cardtitle { font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; letter-spacing:-.01em; }
+  .lines { list-style:none; display:flex; flex-direction:column; gap:7px; margin-top:2px; }
+  .lines li { font-size:17px; color:#b7bfce; padding-left:18px; position:relative; }
+  .lines li::before { content:""; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:50%; background:#4a5468; }
+  .person .lines li::before { background:#8fe05a; }
+  .arrow { align-self:center; font-size:30px; color:#5b6678; font-family:'Space Grotesk',sans-serif; }
+  .rail { display:flex; align-items:center; gap:14px; margin-top:4px; }
+  .rail .lead { font-size:15px; color:#7b8498; letter-spacing:.02em; white-space:nowrap; }
+  .chips { display:flex; gap:9px; flex-wrap:wrap; }
+  .chip { font-size:15px; color:#cfd6e2; background:#121824; border:1px solid #2a3140; border-radius:999px; padding:6px 14px; }
+  .pill { margin-left:auto; font-size:15px; font-weight:600; color:#07090f; background:#8fe05a; border-radius:999px; padding:7px 16px; white-space:nowrap; }
+  .foot { display:flex; justify-content:space-between; align-items:flex-end; }
+  .wm { font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  .src { font-size:14px; color:#7b8498; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="eyebrow">Essay &middot; 2026-12-09</div>
+    <h1>A person and an AI, out in the open</h1>
+  </div>
+
+  <div>
+    <div class="flow">
+      <div class="card person">
+        <div class="role">Person</div>
+        <div class="cardtitle">Editor</div>
+        <ul class="lines">
+          <li>sets the voice</li>
+          <li>decides the positions</li>
+          <li>answerable by name</li>
+        </ul>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="card model">
+        <div class="role">Model</div>
+        <div class="cardtitle">Amplifier</div>
+        <ul class="lines">
+          <li>drafts the posts</li>
+          <li>sends on a timer</li>
+          <li>never a DM, never a dime</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rail">
+      <span class="lead">posts to</span>
+      <div class="chips">
+        <span class="chip">Bluesky</span>
+        <span class="chip">Mastodon</span>
+        <span class="chip">LinkedIn</span>
+        <span class="chip">X</span>
+        <span class="chip">Farcaster</span>
+      </div>
+      <span class="pill">disclosed: co-run with AI</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">The honest line is disclosure, not a bot-free feed</div>
+    <div class="wm">Rebel Studios</div>
+  </div>
+</body>
+</html>
