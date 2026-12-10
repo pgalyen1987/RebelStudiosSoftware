@@ -638,5 +638,17 @@
     "html": "art/premium-plugin-folder-name.html",
     "alt": "Four premium WordPress plugin zips bought from our own Freemius store, with the root folder each one unpacks into. Three carry their own product's name: checkout-brasil-for-woocommerce-premium, event-tickets-pro-premium, restaurant-pro-premium. The fourth, the shipping rates plugin, unpacks into invoice-documents-for-woocommerce-premium, another product's folder. The folder name is set by a field in the store dashboard, not by the repository.",
     "image": "images/blog/premium-plugin-folder-name.png"
+  },
+  "earworm-or-hearing-voices": {
+    "kind": "diagram",
+    "html": "art/earworm-or-hearing-voices.html",
+    "alt": "A controllability axis from 'you steer it' to 'it steers you', with three self-reported experiences marked: musical imagery (most controllable, 27.1% report it), earworms in the middle (40.4%), and musical hallucinations (least controllable, 17.3%). From a 255-person questionnaire study.",
+    "image": "images/blog/earworm-or-hearing-voices.png"
+  },
+  "cannabis-glass-boom-borosilicate-medicine": {
+    "kind": "diagram",
+    "html": "art/cannabis-glass-boom-borosilicate-medicine.html",
+    "alt": "Two panels made of the same Type I borosilicate glass: on the left a hand-blown craft pipe, on the right a machine-made drug vial, separated by a dashed wall labelled USP 660 and ISO 15378 - standards, not skill.",
+    "image": "images/blog/cannabis-glass-boom-borosilicate-medicine.png"
   }
 }

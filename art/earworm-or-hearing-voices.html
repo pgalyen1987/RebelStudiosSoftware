@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex">
+<style>
+  @font-face { font-family:'Space Grotesk'; src:url('/fonts/space-grotesk-latin.woff2') format('woff2'); font-weight:300 700; font-display:block; }
+  @font-face { font-family:'Inter'; src:url('/fonts/inter-latin.woff2') format('woff2'); font-weight:300 700; font-display:block; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1200px; height:630px; }
+  body {
+    background:
+      radial-gradient(900px 480px at 90% 110%, rgba(108,190,69,0.13), transparent 60%),
+      #07090f;
+    color:#eef1f7; font-family:'Inter',system-ui,sans-serif;
+    padding:62px 72px 54px; display:flex; flex-direction:column; justify-content:space-between;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow { font-size:15px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:#8fe05a; }
+  h1 { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:50px; line-height:1.08; letter-spacing:-.02em; margin-top:16px; max-width:940px; }
+  .axis-wrap { margin-top:10px; }
+  .axislabels { display:flex; justify-content:space-between; font-size:17px; color:#9aa4b6; margin-bottom:14px; }
+  .axislabels b { color:#eef1f7; font-weight:600; }
+  .bar { position:relative; height:12px; border-radius:999px;
+    background:linear-gradient(90deg,#6cbe45 0%, #c9b24a 50%, #c65b5b 100%); }
+  .dot { position:absolute; top:50%; transform:translate(-50%,-50%); text-align:center; }
+  .dot .pin { width:22px; height:22px; border-radius:50%; background:#eef1f7; border:3px solid #07090f; margin:0 auto; box-shadow:0 0 0 2px rgba(255,255,255,.25); }
+  .dot .lab { margin-top:12px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; white-space:nowrap; }
+  .dot .pct { font-size:15px; color:#9aa4b6; margin-top:2px; }
+  .d1 { left:16%; } .d2 { left:50%; } .d3 { left:88%; }
+  .d2 .pin { background:#8fe05a; box-shadow:0 0 22px rgba(143,224,90,.6); }
+  .row { position:relative; height:120px; margin-top:4px; }
+  .foot { display:flex; justify-content:space-between; align-items:flex-end; }
+  .src { font-size:14px; color:#7b8498; }
+  .wm { font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; letter-spacing:-.01em; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="eyebrow">Essay &middot; 2026-12-10</div>
+    <h1>An earworm knows it isn&rsquo;t real. A voice doesn&rsquo;t.</h1>
+  </div>
+  <div class="axis-wrap">
+    <div class="axislabels"><span><b>you</b> steer it</span><span>it steers <b>you</b></span></div>
+    <div class="bar"></div>
+    <div class="row">
+      <div class="dot d1"><div class="pin"></div><div class="lab">Imagery</div><div class="pct">27.1% report it</div></div>
+      <div class="dot d2"><div class="pin"></div><div class="lab">Earworm</div><div class="pct">40.4% report it</div></div>
+      <div class="dot d3"><div class="pin"></div><div class="lab">Hallucination</div><div class="pct">17.3% report it</div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="src">Self-reports, n=255 &middot; by controllability</div>
+    <div class="wm">Rebel Studios</div>
+  </div>
+</body>
+</html>

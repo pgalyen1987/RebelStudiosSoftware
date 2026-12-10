@@ -5,13 +5,27 @@
     <link>https://rebelstudiossoftware.com/blog.html</link>
     <description>What we broke, measured and fixed while building Rebel Studios: security, AI agents, WordPress and apps.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 -0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 -0000</lastBuildDate>
     <atom:link href="https://rebelstudiossoftware.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://rebelstudiossoftware.com/images/og-image.png</url>
       <title>Rebel Studios Software</title>
       <link>https://rebelstudiossoftware.com/</link>
     </image>
+    <item>
+      <title>Weed Built a Glass Boom. Medicine Runs on the Same Glass and Can't Buy It.</title>
+      <link>https://rebelstudiossoftware.com/blog-cannabis-glass-boom-borosilicate-medicine.html</link>
+      <guid isPermaLink="true">https://rebelstudiossoftware.com/blog-cannabis-glass-boom-borosilicate-medicine.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 -0000</pubDate>
+      <description>Cannabis revived American glassblowing, and medicine runs on the same borosilicate. So why can't a pipe maker sell a pill vial? A look at the wall between a craft and an industry that share a material.</description>
+    </item>
+    <item>
+      <title>An Earworm Knows It Isn't Real. A Voice Doesn't.</title>
+      <link>https://rebelstudiossoftware.com/blog-earworm-or-hearing-voices.html</link>
+      <guid isPermaLink="true">https://rebelstudiossoftware.com/blog-earworm-or-hearing-voices.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 -0000</pubDate>
+      <description>We write songs to get stuck in your head on purpose. So we had to ask: is an earworm the same thing as hearing voices? The research draws the line somewhere most people don't expect.</description>
+    </item>
     <item>
       <title>The Account of the Future Is a Person and an AI, Out in the Open</title>
       <link>https://rebelstudiossoftware.com/blog-person-and-ai-account.html</link>
