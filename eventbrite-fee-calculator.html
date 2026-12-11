@@ -87,6 +87,9 @@
     .ebc-work{margin:var(--space-sm) 0 0;padding-top:var(--space-sm);border-top:1px solid var(--trule);font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.7;color:var(--tink-mid);overflow-wrap:anywhere}
 
     .ebc-cta{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md)}
+    /* What the $79 actually buys, next to the button that charges it. Pro is an add-on and
+       does nothing on its own, so saying that here is cheaper than a refund. */
+    .ebc-needs{margin:var(--space-sm) 0 0;font-size:var(--text-sm);line-height:1.7;color:var(--tink-mid);max-width:54ch}
     .ebc-prose{max-width:var(--measure-prose)}
     .ebc-prose p,.ebc-prose li{color:var(--ink-2);line-height:var(--leading-body)}
     .ebc-prose p{margin:0 0 var(--space-sm)}
@@ -176,6 +179,7 @@
         <a class="btn btn-primary" href="https://checkout.freemius.com/plugin/44279/plan/79659/" target="_blank" rel="noopener">Buy Event Tickets Pro &middot; $79 / year</a>
         <a class="btn btn-secondary" href="wc-events-pro.html">How the plugin works</a>
       </div>
+      <p class="ebc-needs">Before you pay: Pro is an add-on. It needs WooCommerce with a payment gateway already working, and it needs our <a href="wc-events.html">free event tickets plugin</a>, which is the part that holds the events and issues the QR tickets. Install that first &mdash; it is free, there is no account, and on its own it already does free RSVPs and door check-in. Pro adds the price.</p>
     </div></section>
 
     <section class="section"><div class="container ebc-prose">
@@ -230,7 +234,7 @@
           <h2>An Eventbrite alternative for WordPress</h2>
           <p>Event Tickets Pro is our plugin for selling tickets from a WordPress site through WooCommerce, the store plugin a lot of WordPress sites already run. You give an event a price, or several ticket types with their own prices and seat limits. Buyers pay at your checkout with whatever payment gateway you have connected, and when the order is paid the buyer gets a QR ticket for each seat by email. At the door, someone logged in to your site as an editor or administrator scans it with a phone camera to check them in.</p>
           <p>It costs $79 a year for one site, or $237 once for a lifetime licence. We take nothing per ticket. Your card processor's fee still applies, the same as on anything else your site sells.</p>
-          <p>It does less than Eventbrite. Nobody browsing a marketplace will find your event through it, and it has no seat maps, recurring events or season passes. You need WooCommerce with a payment gateway set up.</p>
+          <p>It does less than Eventbrite. Nobody browsing a marketplace will find your event through it, and it has no seat maps, recurring events or season passes. You need WooCommerce with a payment gateway set up. And Pro is an add-on, not a whole plugin: it runs on top of our <a href="wc-events.html">free event tickets plugin</a> and does nothing without it, so start there &mdash; the free one takes RSVPs and scans people in at the door, and you only need Pro once you want to charge.</p>
           <p>If you are weighing the move, <a href="blog-sell-event-tickets-wordpress.html">what selling tickets on WordPress actually involves</a> walks through the parts no fee comparison covers: what a ticket has to do, the ordering problem that breaks homemade ticketing, and check-in at the door.</p>
           <div class="ebc-cta">
             <a class="btn btn-primary" href="https://checkout.freemius.com/plugin/44279/plan/79659/" target="_blank" rel="noopener">Buy &middot; $79 / year</a>
